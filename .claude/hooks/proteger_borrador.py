@@ -4,8 +4,11 @@ Siempre activo. Si bloquea, sale con código 2 y explica al modelo qué quitar p
 """
 import json
 import sys
+from pathlib import Path
 
-from sensibles import detectar, textos
+# Patrones compartidos con el servidor (solo biblioteca estándar): src/triaje_mcp/sensibles.py
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from triaje_mcp.sensibles import detectar, textos  # noqa: E402
 
 
 def main() -> int:

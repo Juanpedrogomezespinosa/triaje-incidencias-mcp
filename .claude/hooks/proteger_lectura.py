@@ -6,8 +6,11 @@ Es un filtro por nombre de ruta: no pretende ser un sandbox, sino parar el caso 
 import json
 import re
 import sys
+from pathlib import Path
 
-from sensibles import textos
+# Patrones compartidos con el servidor (solo biblioteca estándar): src/triaje_mcp/sensibles.py
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from triaje_mcp.sensibles import textos  # noqa: E402
 
 PROHIBIDOS = re.compile(r"secretos\.txt|(?:^|[\s/\"'=*])\.env(?:\.[\w-]+)?(?=$|[\s\"';|&)])")
 

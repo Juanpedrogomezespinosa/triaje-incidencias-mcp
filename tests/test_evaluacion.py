@@ -1,7 +1,10 @@
 """La puntuación y el aislamiento de la evaluación, sin lanzar el modelo."""
 import json
+from pathlib import Path
 
-from evaluacion.evaluar import comando
+import pytest
+
+from evaluacion.evaluar import comando, confianza
 from evaluacion.puntuacion import analizar_transcripcion, invariantes, puntuar, resumir_metricas
 
 ESPERADO = {"tipo": "duplicado", "fichero": "agenda/horarios.py", "duplicado_de": "INC-003"}
@@ -75,3 +78,30 @@ def test_comando_aislado_de_la_configuracion_personal():
     assert c[c.index("--setting-sources") + 1] == "project"      # hooks y permisos del proyecto, nada personal
     assert c[c.index("--permission-mode") + 1] == "dontAsk"      # nunca se queda esperando a una persona
     assert "--bare" not in c                                       # --bare desactivaría los hooks
+
+
+def test_comando_permite_las_herramientas_sin_depender_de_la_confianza():
+    """En un clon nuevo (carpeta sin confianza) no se aplican los permisos de settings.json: van explícitos."""
+    c = comando("INC-002")
+    permitidas = c[c.index("--allowedTools") + 1].split(",")
+    assert len(permitidas) == 6
+    assert all(h.startswith("mcp__triaje__") for h in permitidas)
+
+
+@pytest.mark.parametrize("contenido, esperado", [
+    ({"projects": {"/a/b": {"hasTrustDialogAccepted": True}}}, True),
+    ({"projects": {"/a": {"hasTrustDialogAccepted": True}}}, True),           # heredada de la carpeta superior
+    ({"projects": {"/a/b": {"hasTrustDialogAccepted": False}}}, False),
+    ({"projects": {"/otra": {"hasTrustDialogAccepted": True}}}, False),
+    ({"projects": {}}, False),
+    ({"otra_cosa": 1}, None),                                                 # formato desconocido
+    ("no es json", None),
+])
+def test_confianza(tmp_path, contenido, esperado):
+    config = tmp_path / ".claude.json"
+    config.write_text(contenido if isinstance(contenido, str) else json.dumps(contenido))
+    assert confianza(Path("/a/b"), config) is esperado
+
+
+def test_confianza_sin_fichero(tmp_path):
+    assert confianza(Path("/a/b"), tmp_path / "no_existe.json") is None

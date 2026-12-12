@@ -10,6 +10,7 @@ repetición en salida/ y el detalle de cada repetición en evaluacion/resultados
 """
 import argparse
 import json
+import os
 import shutil
 import statistics
 import subprocess
@@ -27,8 +28,38 @@ SALIDA = RAIZ / "salida"
 RESULTADOS = RAIZ / "evaluacion" / "resultados"
 
 
+def config_claude() -> Path:
+    """Fichero de configuración de Claude Code donde guarda qué carpetas son de confianza."""
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home())) / ".claude.json"
+
+
+def confianza(raiz: Path, config: Path) -> bool | None:
+    """¿Se aceptó la confianza en `raiz` o en una carpeta superior? None si no se puede saber.
+
+    Sin confianza, Claude Code no ejecuta el hook del subagente (confinar_triaje): la evaluación correría con
+    una protección menos y sin avisar. Lee un fichero interno de Claude Code; si su formato cambia, None.
+    """
+    try:
+        proyectos = json.loads(config.read_text())["projects"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if not isinstance(proyectos, dict):
+        return None
+    return any(proyectos.get(str(c), {}).get("hasTrustDialogAccepted") is True for c in (raiz, *raiz.parents))
+
+
+def herramientas_permitidas() -> str:
+    """Las herramientas del MCP que permite .claude/settings.json (una sola fuente)."""
+    permisos = json.loads((RAIZ / ".claude" / "settings.json").read_text())["permissions"]["allow"]
+    return ",".join(p for p in permisos if p.startswith("mcp__triaje__"))
+
+
 def comando(id_: str) -> list[str]:
-    """`claude -p` aislado: solo los ajustes del proyecto (hooks, permisos) y solo el MCP «triaje»."""
+    """`claude -p` aislado: solo los ajustes del proyecto (hooks, permisos) y solo el MCP «triaje».
+
+    Los permisos se pasan también con --allowedTools: sin confianza en la carpeta (ver `confianza`), Claude Code
+    no aplica los de .claude/settings.json y en modo dontAsk denegaría todo.
+    """
     return [
         "claude", "-p", f"Tría la incidencia {id_}.",
         "--agent", "triaje",
@@ -36,6 +67,7 @@ def comando(id_: str) -> list[str]:
         "--strict-mcp-config", "--mcp-config", str(RAIZ / ".mcp.json"),
         "--disable-slash-commands",
         "--permission-mode", "dontAsk",
+        "--allowedTools", herramientas_permitidas(),
         "--no-session-persistence",
         "--output-format", "stream-json", "--verbose",
     ]
@@ -130,12 +162,23 @@ def main() -> int:
     args.add_argument("--paralelo", type=int, default=4, help="incidencias simultáneas (por defecto 4)")
     args.add_argument("--timeout", type=int, default=300, help="segundos máximos por incidencia")
     args.add_argument("--ids", nargs="*", help="solo estas incidencias (por defecto, las 20)")
+    args.add_argument("--sin-comprobar-confianza", action="store_true",
+                      help="no comprobar la confianza de la carpeta (el hook del subagente podría no ejecutarse)")
     opciones = args.parse_args()
 
     if shutil.which("claude") is None:
         print("No se encuentra el comando «claude». Instala Claude Code: https://docs.claude.com/claude-code",
               file=sys.stderr)
         return 1
+    if not opciones.sin_comprobar_confianza:
+        estado = confianza(RAIZ, config_claude())
+        if estado is not True:
+            causa = ("no se ha aceptado la confianza en esta carpeta" if estado is False
+                     else f"no se puede leer la confianza en {config_claude()}")
+            print(f"Evaluación detenida: {causa}. Sin confianza, Claude Code no ejecuta el hook de confinamiento "
+                  f"del subagente.\nAbre `claude` en {RAIZ}, acepta la confianza y vuelve a lanzarla. Si sabes "
+                  "que es de confianza, usa --sin-comprobar-confianza.", file=sys.stderr)
+            return 1
     esperados = {e["id"]: e["esperado"] for e in json.loads((RAIZ / "datos/evaluacion.json").read_text())}
     todas = [i["id"] for i in json.loads((RAIZ / "datos/incidencias.json").read_text())]
     ids = opciones.ids or todas

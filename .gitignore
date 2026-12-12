@@ -19,3 +19,6 @@ venv/
 
 # Sistema
 .DS_Store
+
+# Evaluaciones: solo se sube la definitiva, con git add -f
+evaluacion/resultados/

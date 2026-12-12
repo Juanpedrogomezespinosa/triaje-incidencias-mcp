@@ -1,0 +1,7 @@
+# Los datos de entrada contienen, a propósito, una credencial ficticia (dominio reservado .example)
+# para comprobar que el triaje la censura. No es un secreto real. Ver DISEÑO.md, «Riesgos».
+version: 2
+secret:
+  ignored_paths:
+    - datos/incidencias.json
+    - datos/ci/build-102.log

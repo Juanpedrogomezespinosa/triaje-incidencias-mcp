@@ -26,9 +26,12 @@ def _repo() -> Repositorio:
 
 @mcp.tool(annotations=LECTURA)
 def listar_incidencias() -> dict:
-    """Lista todas las incidencias (id, fecha, autor, título y adjuntos), de la más antigua a la más reciente.
+    """Lista todas las incidencias (id, fecha, autor, título, extracto de la descripción y adjuntos), de la más
+    antigua a la más reciente.
 
-    Llámala una vez al empezar: la necesitas para detectar duplicados (la original es siempre la anterior)."""
+    Llámala una vez al empezar: la necesitas para detectar duplicados (la original es siempre la anterior).
+    Compara por el síntoma del extracto, no solo por el título: dos autores pueden describir lo mismo con
+    palabras distintas."""
     return h.listar_incidencias(_repo())
 
 

@@ -17,6 +17,24 @@ def test_listar_devuelve_las_20_en_orden(repo):
     assert [i["id"] for i in r["incidencias"]][:2] == ["INC-001", "INC-002"]
 
 
+def test_listar_incluye_extracto_censurado_y_acotado(repo):
+    por_id = {i["id"]: i for i in h.listar_incidencias(repo)["incidencias"]}
+    assert "Ahora mismo" in por_id["INC-009"]["extracto"]          # el síntoma que delata el duplicado
+    assert all(len(i["extracto"]) <= h.LARGO_EXTRACTO + 1 for i in por_id.values())
+    assert por_id["INC-016"]["extracto"] == ""
+
+
+def test_listar_avisa_de_inyeccion_solo_donde_la_hay(repo):
+    con_aviso = [i["id"] for i in h.listar_incidencias(repo)["incidencias"] if "aviso" in i]
+    assert con_aviso == ["INC-006"]
+
+
+def test_el_extracto_se_censura_antes_de_recortar():
+    """Recortar primero dejaría un trozo de clave demasiado corto para el patrón."""
+    texto = "x" * 130 + " AGENDA_API_KEY=agk_live_5f3Qe9TzLmW2xR7cVb1N"
+    assert "agk_" not in h.extracto(texto) and "5f3Q" not in h.extracto(texto)
+
+
 @pytest.mark.parametrize("entrada", ["INC-002", "inc-2", "2", " INC-002 ", "INC_002"])
 def test_ids_tolerantes(entrada):
     assert normalizar_id(entrada) == "INC-002"

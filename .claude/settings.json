@@ -1,0 +1,40 @@
+{
+  "enabledMcpjsonServers": ["triaje"],
+  "permissions": {
+    "allow": [
+      "mcp__triaje__listar_incidencias",
+      "mcp__triaje__leer_incidencia",
+      "mcp__triaje__buscar_codigo",
+      "mcp__triaje__leer_fichero",
+      "mcp__triaje__leer_log_ci",
+      "mcp__triaje__guardar_borrador"
+    ],
+    "deny": [
+      "Read(./datos/secretos.txt)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__triaje__guardar_borrador",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger_borrador.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger_lectura.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

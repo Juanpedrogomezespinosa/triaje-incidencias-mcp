@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "triaje": {
+      "command": "uv",
+      "args": ["run", "--quiet", "triaje-mcp"],
+      "env": {
+        "TRIAJE_DATOS": "datos",
+        "TRIAJE_SALIDA": "salida"
+      }
+    }
+  }
+}

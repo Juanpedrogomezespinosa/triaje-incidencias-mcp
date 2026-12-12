@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger_borrador.py\""
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/lanzar.py\" proteger_borrador.py"
           }
         ]
       },
@@ -31,7 +31,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger_lectura.py\""
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/lanzar.py\" proteger_lectura.py"
           }
         ]
       }

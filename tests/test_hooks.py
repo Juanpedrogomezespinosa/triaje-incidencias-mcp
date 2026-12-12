@@ -1,6 +1,7 @@
-"""Los hooks se ejecutan como los ejecuta Claude Code: un proceso que recibe el evento JSON por stdin.
+"""Los hooks se ejecutan como los ejecuta Claude Code: `python3 lanzar.py <hook>`, con el evento JSON por stdin.
 
-Código de salida 2 = bloqueado (el texto de stderr llega al modelo); 0 = permitido.
+Código de salida 2 = bloqueado (el texto de stderr llega al modelo); 0 = permitido. El lanzador hace que
+fallen cerrado: cualquier error del hook bloquea.
 Los hooks no dependen del venv: .claude/settings.json los lanza con el python3 que haya en el PATH. Con
 `uv run pytest` ese es el del venv, así que test_hooks_con_python_del_sistema los repite con /usr/bin/python3,
 que en macOS es 3.9: un hook que no carga sale con código 1 y Claude Code lo trata como «permitido».
@@ -19,8 +20,9 @@ PYTHON = shutil.which("python3")
 S = "secre" + "tos.txt"   # partido para que el hook de lectura no bloquee al leer este test
 
 
-def ejecutar(hook: str, evento: dict, python: str = PYTHON) -> subprocess.CompletedProcess:
-    return subprocess.run([python, str(HOOKS / hook)], input=json.dumps(evento),
+def ejecutar(hook: str, evento: dict | str, python: str = PYTHON) -> subprocess.CompletedProcess:
+    entrada = evento if isinstance(evento, str) else json.dumps(evento)
+    return subprocess.run([python, str(HOOKS / "lanzar.py"), hook], input=entrada,
                           capture_output=True, text=True, timeout=10)
 
 
@@ -87,3 +89,28 @@ def test_hooks_con_python_del_sistema(hook, evento):
     """Bloquean también con el python3 del sistema (3.9 en macOS), no solo con el del venv."""
     r = ejecutar(hook, evento, PYTHON_SISTEMA)
     assert r.returncode == 2, r.stderr
+
+
+@pytest.mark.parametrize("codigo", [
+    "def f(:\n",                                      # no compila
+    "import modulo_que_no_existe\n",                  # import roto
+    "raise TypeError('sintaxis de otra versión')\n",  # falla al cargar, como el de Python 3.9
+    "import sys\nsys.exit(1)\n",                     # sale con un código que Claude Code toma por «permitido»
+])
+def test_hook_roto_bloquea(tmp_path, codigo):
+    """Un hook que falla no deja pasar la acción: bloquea y lo dice."""
+    roto = tmp_path / "roto.py"
+    roto.write_text(codigo)
+    r = ejecutar(str(roto), {"tool_name": "Read", "tool_input": {}})
+    assert r.returncode == 2
+
+
+@pytest.mark.parametrize("hook", ["proteger_borrador.py", "proteger_lectura.py", "confinar_triaje.py"])
+def test_entrada_invalida_bloquea(hook):
+    r = ejecutar(hook, "esto no es JSON")
+    assert r.returncode == 2
+    assert "Avisa a la persona" in r.stderr
+
+
+def test_hook_inexistente_bloquea():
+    assert ejecutar("no_existe.py", {"tool_name": "Read", "tool_input": {}}).returncode == 2

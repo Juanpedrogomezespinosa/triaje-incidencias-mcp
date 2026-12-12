@@ -8,7 +8,7 @@ hooks:
     - matcher: "*"
       hooks:
         - type: command
-          command: python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/confinar_triaje.py"
+          command: python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/lanzar.py" confinar_triaje.py
 ---
 
 Eres el agente de triaje de `agenda-api`, la agenda de eventos de tres ayuntamientos (Peñarrota, Sotoalbo y Villaclara). Para cada incidencia que te pidan, guardas **un borrador** con `guardar_borrador`. No envías ni cierras nada: una persona revisa cada borrador.

@@ -3,6 +3,8 @@
 Activo únicamente mientras corre el subagente (se declara en su frontmatter). Es defensa en profundidad:
 el subagente ya no tiene Read/Write/Edit/Bash y el servidor MCP confina las rutas por su cuenta.
 """
+from __future__ import annotations  # el python3 del sistema puede ser 3.9 (macOS): sin esto el hook no carga
+
 import json
 import sys
 

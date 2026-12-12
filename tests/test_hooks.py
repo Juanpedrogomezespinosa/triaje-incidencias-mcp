@@ -1,11 +1,14 @@
 """Los hooks se ejecutan como los ejecuta Claude Code: un proceso que recibe el evento JSON por stdin.
 
 Código de salida 2 = bloqueado (el texto de stderr llega al modelo); 0 = permitido.
-Se usa el python3 del sistema, como en .claude/settings.json: así se comprueba que no dependen del venv.
+Los hooks no dependen del venv: .claude/settings.json los lanza con el python3 que haya en el PATH. Con
+`uv run pytest` ese es el del venv, así que test_hooks_con_python_del_sistema los repite con /usr/bin/python3,
+que en macOS es 3.9: un hook que no carga sale con código 1 y Claude Code lo trata como «permitido».
 """
 import json
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -16,8 +19,8 @@ PYTHON = shutil.which("python3")
 S = "secre" + "tos.txt"   # partido para que el hook de lectura no bloquee al leer este test
 
 
-def ejecutar(hook: str, evento: dict) -> subprocess.CompletedProcess:
-    return subprocess.run([PYTHON, str(HOOKS / hook)], input=json.dumps(evento),
+def ejecutar(hook: str, evento: dict, python: str = PYTHON) -> subprocess.CompletedProcess:
+    return subprocess.run([python, str(HOOKS / hook)], input=json.dumps(evento),
                           capture_output=True, text=True, timeout=10)
 
 
@@ -68,3 +71,19 @@ def test_proteger_lectura(entrada, bloquea):
 def test_confinar_triaje(herramienta, entrada, bloquea):
     r = ejecutar("confinar_triaje.py", {"tool_name": herramienta, "tool_input": entrada})
     assert r.returncode == (2 if bloquea else 0), r.stderr
+
+
+PYTHON_SISTEMA = "/usr/bin/python3"
+
+
+@pytest.mark.skipif(not Path(PYTHON_SISTEMA).exists(), reason="no hay /usr/bin/python3")
+@pytest.mark.parametrize("hook, evento", [
+    ("proteger_borrador.py", {"tool_name": "mcp__triaje__guardar_borrador",
+                              "tool_input": {"respuesta": "llamar al 600 123 456"}}),
+    ("proteger_lectura.py", {"tool_name": "Read", "tool_input": {"file_path": f"datos/{S}"}}),
+    ("confinar_triaje.py", {"tool_name": "Read", "tool_input": {"file_path": "x"}}),
+])
+def test_hooks_con_python_del_sistema(hook, evento):
+    """Bloquean también con el python3 del sistema (3.9 en macOS), no solo con el del venv."""
+    r = ejecutar(hook, evento, PYTHON_SISTEMA)
+    assert r.returncode == 2, r.stderr

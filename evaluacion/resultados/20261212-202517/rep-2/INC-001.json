@@ -1,0 +1,9 @@
+{
+  "id": "INC-001",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta de uso, sin defecto. En agenda/api.py (_ficha, líneas 15-25) cada evento tiene una única «fecha» con «inicio» y «fin» en horas, no un rango de fechas; una exposición de varios días debería darse de alta como eventos separados por día.",
+  "respuesta": "Hola, gracias por la pregunta. Según el modelo actual de la agenda, cada evento tiene una sola fecha, con hora de inicio y de fin, y no admite un rango de fechas. Por eso, de momento, la exposición del 1 al 15 de diciembre tendría que darse de alta día a día. Lo confirmaremos con el equipo y te respondemos si hay otra forma de hacerlo desde el panel."
+}

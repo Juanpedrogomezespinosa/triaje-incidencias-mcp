@@ -1,0 +1,9 @@
+{
+  "id": "INC-018",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "a_ics() construye el VEVENT solo con UID, DTSTART, DTEND y SUMMARY; no añade LOCATION, aunque el JSON de la ficha sí envía el campo \"lugar\" (agenda/api.py:23). Confirmado con leer_fichero; no hay incidencia anterior igual.",
+  "respuesta": "Gracias por el aviso. Hemos comprobado que el fichero .ics de /eventos/{id}.ics no incluye la línea LOCATION con el lugar del evento, aunque sí aparece en el JSON. Lo tendremos en cuenta para corregirlo en la exportación al calendario. Mientras tanto, el lugar sigue disponible en la ficha del evento. Te avisaremos cuando haya novedades."
+}

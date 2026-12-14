@@ -1,0 +1,9 @@
+{
+  "id": "INC-008",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "En _marca() (línea 7) la hora local del evento se marca como UTC (sufijo Z) sin convertir. Un 20:00 local sale como 20:00Z, es decir 21:00 en España en invierno. Afecta a DTSTART y DTEND de a_ics().",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado el problema: al generar el fichero para el calendario, la hora del evento se interpreta como UTC y no como hora local, por eso el móvil muestra una hora de desfase (en invierno, una hora más). Lo revisará el equipo de desarrollo. Mientras tanto, pueden avisar a los asistentes de la hora correcta, 20:00 a 21:30. Gracias por informarnos."
+}

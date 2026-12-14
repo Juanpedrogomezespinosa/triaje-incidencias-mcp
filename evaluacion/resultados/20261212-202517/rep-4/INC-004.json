@@ -1,0 +1,9 @@
+{
+  "id": "INC-004",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Petición de funcionalidad nueva: la API no ofrece imágenes de eventos en WebP. No hay defecto que localizar. No es duplicado de INC-001 a INC-003.",
+  "respuesta": "Hola, gracias por la propuesta. Hemos entendido que os gustaría que la API pudiera devolver las imágenes de los eventos en formato WebP, para que la web cargue más deprisa. Es una mejora que hoy no existe; la hemos registrado para que la valore el equipo. No podemos indicar plazos. Os avisaremos si se incorpora."
+}

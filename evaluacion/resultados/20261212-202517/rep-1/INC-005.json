@@ -1,0 +1,9 @@
+{
+  "id": "INC-005",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/traducciones.py",
+  "duplicado_de": null,
+  "motivo": "texto() devuelve evento.get(\"titulo_<idioma>\") sin fallback al castellano (línea 5). Con idioma=en, los eventos sin titulo_en (p. ej. ev-201, ruta guiada del castillo, 12/12) salen con título nulo. Los que tienen titulo_en se ven bien.",
+  "respuesta": "Hello, thank you for reporting this. We have identified the cause: when the app is in English, events that do not have an English title in the data come back without a title, which is why the card looks blank. The events that do have an English translation are unaffected. The fix is on our side and will be reviewed by the team; in the meantime, adding the English title to the affected events in the panel should also solve it. We will let you know when it is resolved."
+}

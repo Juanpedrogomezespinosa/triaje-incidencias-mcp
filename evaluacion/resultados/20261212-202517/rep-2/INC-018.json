@@ -1,0 +1,9 @@
+{
+  "id": "INC-018",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "a_ics() no escribe ninguna línea LOCATION en el VEVENT (líneas 11-22), aunque el evento tenga el campo lugar. Confirmado en código; no hay incidencia anterior con esta causa (INC-008 es otra: horas en UTC en el mismo fichero).",
+  "respuesta": "Hola, gracias por el aviso. Hemos comprobado que el generador del .ics (agenda/exportar.py) no añade el campo de ubicación al evento, por eso el calendario del móvil no muestra el lugar aunque sí aparezca en el JSON. Lo tenemos localizado como fallo y se revisará. No hace falta ningún cambio por vuestra parte. Si necesitáis otro dato concreto del evento de prueba para validar la corrección, indicádnoslo."
+}

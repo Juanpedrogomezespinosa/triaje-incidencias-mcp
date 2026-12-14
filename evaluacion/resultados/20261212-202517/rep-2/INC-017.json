@@ -1,0 +1,9 @@
+{
+  "id": "INC-017",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden una funcionalidad nueva: la agenda en euskera. Hoy solo existe el parámetro idioma con traducciones por campo (agenda/api.py, agenda/traducciones.py: texto() lee campo_idioma), sin euskera. No es duplicado de INC-005 (inglés).",
+  "respuesta": "Gracias por la propuesta. Hemos entendido que os gustaría que la agenda estuviera disponible también en euskera para los visitantes del País Vasco. Ahora mismo la API solo gestiona los idiomas que tiene preparados, sin euskera, así que se trataría de una mejora nueva. La queda registrada para su revisión; el equipo valorará su viabilidad y os informará."
+}

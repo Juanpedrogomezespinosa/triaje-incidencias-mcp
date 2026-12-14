@@ -1,0 +1,9 @@
+{
+  "id": "INC-013",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pide una función nueva (exportar la agenda mensual a Excel), aunque el título diga BUG. En agenda/ solo existe la exportación a ICS (agenda/exportar.py, a_ics); no hay ningún fallo que corregir. No es duplicado.",
+  "respuesta": "Hola, gracias por escribir. Hemos entendido que necesitáis poder sacar la agenda del mes a un formato tipo Excel para enviarla al periódico local. Ahora mismo el servicio no ofrece esa exportación (solo existe la exportación de eventos en formato de calendario .ics), así que lo registramos como petición de mejora para que la valore el equipo. No tenemos fecha prevista que comunicar."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-019",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": "INC-002",
+  "motivo": "Mismo fallo que INC-002: parse_precio (agenda/precios.py, l. 10-13) solo reconoce «gratis»; «Gratuito» cae en float() y lanza ValueError al abrir la ficha ev-103. Poner 0 funciona como alternativa.",
+  "respuesta": "Gracias por el aviso. Parece el mismo problema que la incidencia INC-002 (la ficha del taller de belenes no abre cuando el precio es «Gratuito»). La causa está en la lectura del precio, que solo entiende «gratis» y no «Gratuito». Lo hemos añadido al caso ya abierto. Mientras tanto, usar 0 como precio permite abrir la ficha."
+}

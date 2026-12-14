@@ -1,0 +1,9 @@
+{
+  "id": "INC-001",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta de uso, sin defecto. En agenda/api.py (_ficha, líneas 15-25) cada evento tiene una sola «fecha» y horas «inicio»/«fin»; no hay fecha de fin, así que una exposición de varios días se da de alta con un evento por día.",
+  "respuesta": "Hola: gracias por la consulta. Ahora mismo cada evento de la agenda tiene una única fecha, con hora de inicio y de fin, pero no admite un rango de fechas. Para la exposición del 1 al 15 de diciembre habría que dar de alta un evento por cada día. Si os interesa que se pueda indicar una fecha de inicio y de fin en una sola ficha, podemos registrarlo como petición de mejora. Un saludo."
+}

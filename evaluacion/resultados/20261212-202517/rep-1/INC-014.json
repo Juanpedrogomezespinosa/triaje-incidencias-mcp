@@ -1,0 +1,9 @@
+{
+  "id": "INC-014",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "La ruta citada, agenda/notificaciones.py, no existe en agenda-api; no hay código de notificaciones push, favoritos ni avisos (buscado «notific», «push», «favorit», «aviso»). El envío estaría fuera de este repo (app o servicio de notificaciones), así que fichero es null. Ninguna incidencia anterior trata esto.",
+  "respuesta": "Hola, gracias por el aviso. Hemos revisado el repositorio de la API de agenda y el aviso de los eventos favoritos no se genera aquí: no existe el fichero que mencionas ni código de notificaciones. Lo más probable es que el envío se haga desde otro servicio o desde la app, así que el caso se derivará a quien gestione esa parte. Para ayudar a localizarlo, sería útil saber desde qué sistema se envían los avisos y si el doble envío ocurre siempre o solo al editar un evento (indicando un evento de ejemplo, sin datos personales)."
+}

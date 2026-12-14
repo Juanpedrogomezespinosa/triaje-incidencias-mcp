@@ -1,0 +1,9 @@
+{
+  "id": "INC-020",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre el límite de por_pagina. En agenda/api.py (listar, línea 30) el valor por defecto es 20 y no hay tope máximo ni validación (línea 37 usa el valor tal cual). Sin defecto.",
+  "respuesta": "Hola, gracias por la pregunta. En la API no hay un máximo fijo de eventos por página: el parámetro por_pagina tiene 20 como valor por defecto y se aplica tal cual se envía. Además, pagina empieza en 0 para la primera página (por defecto se usa pagina=1, así que la primera llamada sin parámetros salta los primeros 20 eventos). Si necesitas que quede documentado, lo trasladaremos a la persona responsable de la documentación."
+}

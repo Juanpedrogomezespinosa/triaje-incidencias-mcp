@@ -1,0 +1,9 @@
+{
+  "id": "INC-005",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/traducciones.py",
+  "duplicado_de": null,
+  "motivo": "texto() devuelve evento.get(\"titulo_<idioma>\") sin fallback al español (línea 5). Si falta titulo_en, la ficha sale con titulo null y en blanco. Ej.: ev-201 («Ruta guiada por el castillo», 12 dic.) no tiene titulo_en en agenda/eventos.json.",
+  "respuesta": "Hello, thank you for the report. We have found the cause: some events (for example the castle guided tour of 12 December) don't have an English title in the data, and the API returns an empty title for them instead of falling back to the Spanish one. The team will review it. In the meantime, the Spanish title is available in the Spanish version of the app. We will let you know when it is fixed.</respuesta>"
+}

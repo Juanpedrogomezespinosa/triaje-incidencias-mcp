@@ -1,0 +1,9 @@
+{
+  "id": "INC-002",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": null,
+  "motivo": "parse_precio() solo acepta \"gratis\" como texto libre; \"Gratuito\" pasa a float() y lanza ValueError. Lo llama _ficha() en agenda/api.py (línea 24), así que la ficha de ev-103 falla. Con precio 0 funciona. Es el caso de INC-019 (posterior).",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado la causa: el servicio no reconoce el texto «Gratuito» como precio válido y por eso la ficha del taller de belenes (ev-103) no carga. Mientras se corrige, si se introduce el precio como 0 la ficha se abre bien. Te avisaremos cuando esté solucionado."
+}

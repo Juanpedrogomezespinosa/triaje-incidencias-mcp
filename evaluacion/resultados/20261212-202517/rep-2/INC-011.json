@@ -1,0 +1,9 @@
+{
+  "id": "INC-011",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Fallo fuera de este repo: en ci/build-102.log los tests pasan (9 passed) y el paso 3 agota los reintentos al subir la imagen a registry.brezo.example:5000 (timeout), así que no se despliega. No hay referencias a registry en agenda-api. Además, la incidencia pegó una credencial en el texto (retirada por el sistema).",
+  "respuesta": "Hola, gracias por el aviso. Según el log, los tests pasan y el fallo está en la subida de la imagen al registro de contenedores (registry.brezo.example:5000), que agota los reintentos por timeout; por eso el despliegue no llega a producción. Este fallo está en la infraestructura del CI, fuera del repositorio agenda-api, así que lo derivamos a la persona responsable de la infraestructura. Para revisarlo, ayudaría saber si el registro es accesible desde el runner nocturno (conectividad o certificados). Además, el texto de la incidencia incluía una credencial del entorno: os recomendamos rotarla por precaución y no pegar variables de entorno en las incidencias."
+}

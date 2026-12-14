@@ -1,0 +1,9 @@
+{
+  "id": "INC-012",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden filtrar actividades para mayores, funcionalidad que hoy no existe: la búsqueda de agenda no tiene filtro por público (solo aparece «mayores» en el título de ev-103 en los datos). No es duplicado de ninguna incidencia anterior.",
+  "respuesta": "Hola, gracias por avisar. Hemos recogido la petición de poder filtrar en la app las actividades pensadas para personas mayores, para que sean más fáciles de encontrar. Ahora mismo no existe ese filtro, así que se registra como mejora pendiente de estudio. Gracias también por la observación sobre la letra pequeña; si nos indican qué parte no se lee bien, lo revisamos."
+}

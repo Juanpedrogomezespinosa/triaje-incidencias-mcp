@@ -1,0 +1,9 @@
+{
+  "id": "INC-009",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": "INC-003",
+  "motivo": "Mismo síntoma que INC-003: eventos que cruzan medianoche no aparecen en /eventos/ahora. En agenda/horarios.py, abierto() (líneas 14-18) compara la fecha exacta y exige inicio <= hora < fin, que nunca se cumple si fin < inicio.",
+  "respuesta": "Gracias por el aviso. Entendemos que los eventos que empiezan por la tarde-noche y terminan de madrugada (como las verbenas) no aparecen en «Ahora mismo» durante la franja de madrugada, y que eso puede hacer pensar que se han suspendido. Es el mismo problema que ya se ha notado en otra incidencia anterior, así que queda vinculado a ella para su seguimiento. No podemos indicar fechas; le avisaremos cuando se corrija."
+}

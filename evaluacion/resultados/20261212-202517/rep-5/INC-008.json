@@ -1,0 +1,9 @@
+{
+  "id": "INC-008",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "En _marca (línea 7) la hora local de inicio y fin se trata como UTC y se marca con «Z», sin conversión de zona horaria. El desfase de +1 h encaja con la hora de invierno de España, pero el código no define la zona del municipio.",
+  "respuesta": "Hola, gracias por avisar. Hemos localizado el origen: el fichero de calendario (.ics) trata la hora local del evento como si fuera UTC, de ahí el desfase de una hora en el móvil. Queda registrado como error para corregirlo en la API. Os avisaremos cuando esté solucionado."
+}

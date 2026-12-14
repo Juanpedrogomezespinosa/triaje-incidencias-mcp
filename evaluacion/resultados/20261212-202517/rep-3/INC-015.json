@@ -1,0 +1,9 @@
+{
+  "id": "INC-015",
+  "tipo": "bug",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El título «Cata de aceite nuevo» sale completo en la API (agenda/api.py, _ficha, línea 19, sin truncar). El recorte se produce en la visualización del tótem, fuera de agenda-api. Sin duplicados. El tono «URGENTE» no sube la severidad: es un defecto visual sin pérdida de datos.",
+  "respuesta": "Hola, gracias por avisar. Hemos revisado la API de la agenda y el título «Cata de aceite nuevo» se envía completo; el corte se produce en el tótem o en la aplicación que lo muestra, que no forma parte de este servicio. Para resolverlo, convendría que el equipo responsable del tótem revise el ancho o el ajuste del texto del título. Si nos indicáis el modelo o la versión del tótem y una captura de pantalla, podemos pasarla al equipo correspondiente."
+}

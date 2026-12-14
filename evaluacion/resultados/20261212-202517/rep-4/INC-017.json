@@ -1,0 +1,9 @@
+{
+  "id": "INC-017",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Petición de funcionalidad nueva: la agenda no ofrece traducción al euskera. No hay defecto. No es duplicado: INC-005 trata títulos en inglés vacíos, otro problema.",
+  "respuesta": "Hola, gracias por la propuesta. Hemos entendido que os gustaría que la agenda estuviera también en euskera, por los visitantes del País Vasco. Ahora mismo la API no ofrece traducciones de los eventos, así que se registra como petición de mejora para estudiarla. No sabemos todavía si se podrá incluir ni cuándo."
+}

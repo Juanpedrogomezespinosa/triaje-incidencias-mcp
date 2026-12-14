@@ -1,0 +1,9 @@
+{
+  "id": "INC-010",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/api.py",
+  "duplicado_de": null,
+  "motivo": "En listar() (línea 32-35), si viene el parámetro q se usa solo el filtro por texto y se omite el filtro por municipio (el else), así que la búsqueda devuelve eventos de otros municipios. Confirmado en el código; sin búsqueda no ocurre.",
+  "respuesta": "Gracias por el aviso. Hemos localizado el origen: al buscar por texto, la consulta no aplica el filtro de municipio, por lo que aparecen eventos de otros municipios (como Sotoalbo). Queda pendiente de revisión por el equipo; no hace falta ninguna acción por vuestra parte."
+}

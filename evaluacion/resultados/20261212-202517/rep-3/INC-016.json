@@ -1,0 +1,9 @@
+{
+  "id": "INC-016",
+  "tipo": "falta_info",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "La incidencia tiene título «no va», descripción vacía y sin adjuntos; no hay síntoma que localizar ni comparar con otras incidencias. Fichero null por ser falta_info.",
+  "respuesta": "Hola, hemos recibido tu incidencia («no va»), pero llegó sin descripción y sin adjuntos, así que no sabemos qué ocurre. ¿Podrías indicarnos qué pantalla o función falla, qué esperabas que pasara y qué mensaje aparece, si lo hay? Con eso podremos revisarla."
+}

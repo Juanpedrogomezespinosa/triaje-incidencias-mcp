@@ -1,0 +1,9 @@
+{
+  "id": "INC-010",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/api.py",
+  "duplicado_de": null,
+  "motivo": "En listar() (agenda/api.py, líneas 32-35), si se pasa q se filtra solo por título y se omite el filtro por municipio (el else), así que la búsqueda devuelve eventos de otros municipios. Sin q funciona bien. No hay incidencia anterior igual.",
+  "respuesta": "Hola, gracias por avisar. Hemos localizado el fallo: al buscar por texto, la API no está filtrando por municipio, por lo que aparecen eventos de otros municipios como Sotoalbo. Sin búsqueda el listado sale bien. Lo revisará el equipo de desarrollo; no hace falta que hagáis nada de momento."
+}

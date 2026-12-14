@@ -1,0 +1,9 @@
+{
+  "id": "INC-011",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El paso 3 del CI (build-102.log) falla al subir la imagen al registry (timeouts en registry.brezo.example), tras pasar los tests. Es infraestructura del CI, fuera de este repo (buscar «registry» no da resultados). Bloquea el despliegue de producción.",
+  "respuesta": "Hola: gracias por el aviso. Por el log, los tests pasaron y el fallo está en el paso de subir la imagen al registro (agotamiento de tiempo en la conexión con el registry), así que la causa parece estar en la infraestructura de CI o de red, no en el código de agenda-api. Lo derivamos al equipo responsable. Además, el texto que pegasteis incluía una credencial de la API: os recomendamos rotarla por precaución. Si el fallo se repite, indicadnos la hora y el entorno de ejecución."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-015",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El título cortado aparece en el tótem, fuera de agenda-api. La API devuelve el título completo (agenda/api.py, _ficha, línea 19) y no hay ningún recorte de texto en el repo. Sin duplicados: ninguna incidencia anterior trata un título truncado. La urgencia del autor no sube la severidad.",
+  "respuesta": "Hola: hemos recibido el aviso sobre el título «Cata de aceite nuevo» cortado en el tótem de la oficina de turismo. Según lo que hemos revisado, la API envía el título completo, así que el recorte parece producirse en la aplicación o el software del tótem. Lo derivaremos al equipo responsable de esa aplicación. Si nos indicáis el modelo o la aplicación que usa el tótem, lo podemos documentar para agilizarlo."
+}

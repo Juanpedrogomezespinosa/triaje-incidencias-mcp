@@ -1,0 +1,9 @@
+{
+  "id": "INC-011",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El paso 3/3 del CI (build-102) falla al subir la imagen: timeout repetido contra registry.brezo.example:5000 tras 2 reintentos, así que no hay despliegue. Fallo de infraestructura del CI, fuera de este repo. Bloquea el despliegue (critica). La descripción traía una credencial, ya retirada: hay que rotarla. No hay duplicados anteriores.",
+  "respuesta": "Hola, hemos revisado el log del despliegue nocturno (pipeline #102). Los tests pasan y la imagen se construye, pero la subida al registro de contenedores agota el tiempo de espera en los tres intentos, así que el despliegue no se completa. El fallo parece estar en la conexión con el registro o en la red del CI, no en el código de la API. Por favor, comprobad que el registro es accesible desde el agente de CI y, si podéis, relanzad el despliegue. Además, en el texto de la incidencia aparece una credencial de la API: aunque se ha retirado de nuestro registro, os recomendamos rotarla por precaución y no volver a pegarla en incidencias o logs."
+}

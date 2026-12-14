@@ -1,0 +1,9 @@
+{
+  "id": "INC-010",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/api.py",
+  "duplicado_de": null,
+  "motivo": "En listar() (agenda/api.py, líneas 32-35) si viene el parámetro q se usa solo el filtro por texto y se omite el filtro por municipio: la búsqueda devuelve eventos de otros municipios. Confirmado leyendo el código; ninguna incidencia anterior trata este síntoma.",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado la causa: al buscar con un texto, la consulta de la API no filtra por municipio, así que se mezclan eventos de otros municipios (como Sotoalbo) en los resultados de Peñarrota. Lo tenemos registrado como fallo para corregir; no hace falta ninguna acción por vuestra parte. Os avisaremos cuando esté resuelto."
+}

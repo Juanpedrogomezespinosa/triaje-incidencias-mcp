@@ -1,0 +1,9 @@
+{
+  "id": "INC-014",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El fichero citado (agenda/notificaciones.py) no existe en agenda-api; buscar «notificac», «push», «favorit» y «aviso» no da resultados. El defecto probablemente está en el servicio de notificaciones fuera de este repositorio. Ninguna incidencia anterior trata avisos push.",
+  "respuesta": "Hola, gracias por el aviso. Hemos entendido que los vecinos reciben dos veces el aviso de los eventos favoritos, al crearse y al editarse el evento. El fichero que indicas (agenda/notificaciones.py) no está en el repositorio de la API de agenda, así que lo más probable es que el envío de notificaciones esté en otro componente. Lo trasladamos al equipo responsable para revisarlo. Si puedes, indícanos un ejemplo concreto (evento, fecha y hora aproximada en que llegó el aviso duplicado) para poder localizarlo."
+}

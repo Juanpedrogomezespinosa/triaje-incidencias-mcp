@@ -1,0 +1,9 @@
+{
+  "id": "INC-016",
+  "tipo": "falta_info",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Incidencia sin descripción ni adjuntos (título «no va»); no hay síntoma que verificar en el código ni contra incidencias anteriores.",
+  "respuesta": "Hola, hemos recibido su incidencia pero llegó sin descripción, así que no sabemos qué no funciona. ¿Podría indicarnos qué pantalla o acción falla (por ejemplo, la ficha de un evento, el listado o el panel), qué esperaba que pasara y qué ocurre en realidad, y si es posible, desde qué dispositivo o navegador? Con esa información podremos revisarlo."
+}

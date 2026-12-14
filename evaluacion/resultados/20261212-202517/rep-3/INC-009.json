@@ -1,0 +1,9 @@
+{
+  "id": "INC-009",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": "INC-003",
+  "motivo": "Mismo síntoma que INC-003: eventos que cruzan medianoche no aparecen en «Ahora mismo». En agenda/horarios.py, abierto() exige inicio <= hora < fin y fecha del día actual; con fin < inicio nunca es cierto (la parte de madrugada tampoco se contempla).",
+  "respuesta": "Hola, gracias por el aviso. Hemos entendido que los eventos que empiezan por la noche y terminan de madrugada (como las verbenas) no aparecen en el apartado «Ahora mismo» de la app, y que eso hace pensar a la gente que el evento se ha suspendido. Este problema ya está registrado a partir de otra incidencia, así que lo tendrá en cuenta el equipo técnico al revisarlo. Mientras tanto, la ficha del evento sí muestra su horario correcto. Gracias por avisar."
+}

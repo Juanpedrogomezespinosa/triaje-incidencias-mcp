@@ -1,0 +1,9 @@
+{
+  "id": "INC-017",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Petición nueva: la agenda solo admite los idiomas con campos traducidos (agenda/traducciones.py, texto() lee campo_idioma), sin soporte para euskera. No es un defecto. No es duplicado de INC-005 (inglés).",
+  "respuesta": "Hola, gracias por la sugerencia. Hemos entendido que os gustaría que la agenda también estuviera disponible en euskera para los visitantes del País Vasco. Ahora mismo el servicio solo sirve traducciones para los idiomas que tienen textos cargados en cada evento, y el euskera no está previsto. Lo registramos como petición de mejora para que la valore el equipo; no hace falta que hagáis nada más por ahora."
+}

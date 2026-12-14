@@ -1,0 +1,9 @@
+{
+  "id": "INC-011",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El fallo está en el paso 3 del CI (subida de la imagen al registry brezo.example:5000, timeouts tras 2 reintentos), fuera de agenda-api; tests y build correctos. Bloquea el despliegue. El log trae una credencial en claro: rotar.",
+  "respuesta": "Hola: gracias por el aviso. Según el log (build #102), las pruebas pasaron y la imagen se construyó correctamente, pero la subida al registro (registry.brezo.example:5000) agotó el tiempo de espera en los tres intentos, así que el despliegue no llegó a producción. Parece un problema de conectividad o disponibilidad del registro/CI, que está fuera del repositorio agenda-api; conviene revisarlo en vuestra infraestructura. Además, en el texto y en el log aparece una clave de API en claro: os recomendamos rotarla cuanto antes y evitar que el entorno del CI la imprima en los logs. No la compartáis por este canal."
+}

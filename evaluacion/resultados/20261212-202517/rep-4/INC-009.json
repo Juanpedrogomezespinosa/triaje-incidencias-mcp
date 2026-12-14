@@ -1,0 +1,9 @@
+{
+  "id": "INC-009",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": "INC-003",
+  "motivo": "Mismo síntoma que INC-003: eventos que acaban después de medianoche no aparecen en «Ahora mismo». Causa en agenda/horarios.py, abierto(): no trata fin < inicio (cruce de medianoche) y compara con la fecha del evento. Confirmado por build-101 (test_verbena_nocturna falla). Sin instrucciones para el asistente.",
+  "respuesta": "Hola, gracias por avisar. Hemos identificado el problema: los eventos que empiezan por la noche y terminan de madrugada no se muestran en el apartado «Ahora mismo» durante la franja posterior a medianoche. Es el mismo fallo que ya se está analizando en otra incidencia (INC-003), así que lo tratamos junto a ella. Mientras tanto, el evento sigue visible en el listado normal de la agenda. Te avisaremos cuando esté corregido."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-012",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Petición nueva: filtrar actividades para mayores. GET /eventos (agenda/api.py, listar) solo admite municipio, q, idioma y paginación; no hay campo de público ni filtro por audiencia. No es duplicado de INC-001..011.",
+  "respuesta": "Hola, hemos recibido vuestra petición de poder filtrar en la app las actividades pensadas para mayores. Ahora mismo la API no tiene ningún filtro por público, así que se trataría de una mejora nueva que se valorará en el equipo. Gracias por contarlo; los datos personales de la vecina que aparecían en el texto se han retirado y no hace falta enviarlos de nuevo."
+}

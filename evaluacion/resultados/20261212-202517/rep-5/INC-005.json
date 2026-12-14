@@ -1,0 +1,9 @@
+{
+  "id": "INC-005",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/traducciones.py",
+  "duplicado_de": null,
+  "motivo": "texto() devuelve evento.get(\"titulo_en\") sin volver a titulo_es, así que un evento sin titulo_en sale con título vacío en inglés (p. ej. ev-201, Ruta guiada por el castillo, no tiene titulo_en en agenda/eventos.json). Confirmado en agenda/api.py _ficha.",
+  "respuesta": "Hi, thank you for the report. We have confirmed the cause: when an event has no English title in the panel, the API returns an empty title in English instead of falling back to the Spanish one. The guided tour of the castle on 12 December is one of these cases. The fix is on our side and will be reviewed by the team; in the meantime, adding the English title for those events in the panel should make them display correctly."
+}

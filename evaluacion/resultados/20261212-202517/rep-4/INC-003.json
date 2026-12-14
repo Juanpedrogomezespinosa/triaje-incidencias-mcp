@@ -1,0 +1,9 @@
+{
+  "id": "INC-003",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": null,
+  "motivo": "En abierto() (línea 16-18) un evento que acaba después de medianoche (fin < inicio, p. ej. 23:00–02:00) nunca cumple inicio <= hora < fin, así que no aparece en /eventos/ahora (api.py l.40-44). El test test_verbena_nocturna falla en el log build-101.",
+  "respuesta": "Gracias por el aviso. Hemos localizado la causa: el cálculo de «Ahora mismo» no contempla los eventos que terminan al día siguiente, así que la verbena de 23:00 a 02:00 no se muestra en ningún momento. Lo que pasa después lo decide el equipo de desarrollo; de momento el evento sí aparece en la ficha y en el listado normal. Gracias por contarnos el caso."
+}

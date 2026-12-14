@@ -1,0 +1,9 @@
+{
+  "id": "INC-007",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre el tiempo que tarda en reflejarse un cambio del panel en la app y los tótems. No describe ningún defecto; no se ha localizado código porque no hay fallo que verificar.",
+  "respuesta": "Hola, gracias por la pregunta. Hemos registrado tu consulta sobre cuánto tarda en verse en la app y en los tótems un cambio hecho en el panel. Una persona del equipo técnico te confirmará el plazo exacto de actualización. Si tienes algún caso concreto en el que el cambio tarde más de lo esperado, indícanos el evento y la hora aproximada para revisarlo."
+}

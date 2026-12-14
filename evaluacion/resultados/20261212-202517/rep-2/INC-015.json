@@ -1,0 +1,9 @@
+{
+  "id": "INC-015",
+  "tipo": "bug",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El tótem recorta el título «Cata de aceite nuevo». La API devuelve el título completo (agenda/api.py, _ficha, línea 19, sin truncar), y los tótems no están en este repo (README). Defecto probable en el cliente del tótem. Sin duplicados. Severidad baja: cosmético, la app muestra el título completo.",
+  "respuesta": "Hola: hemos recibido el aviso sobre el título «Cata de aceite nuevo» cortado en el tótem de la oficina de turismo. Hemos revisado la API de agenda y devuelve el título completo, así que el recorte parece producirse en el software del tótem, que no forma parte de este servicio. Lo trasladamos al equipo responsable de los tótems. Mientras tanto, si nos indican el modelo de pantalla o la versión del software, nos ayudará a localizarlo. Gracias por avisar."
+}

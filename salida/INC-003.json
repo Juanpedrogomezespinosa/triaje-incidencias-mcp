@@ -1,0 +1,9 @@
+{
+  "id": "INC-003",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": null,
+  "motivo": "abierto() en agenda/horarios.py (l. 16-18) no contempla eventos que cruzan la medianoche: con fin (02:00) menor que inicio (23:00), inicio <= hora < fin nunca se cumple. El log build-101 lo confirma: test_verbena_nocturna falla (tests/test_horarios.py l. 21-22).",
+  "respuesta": "Hola, gracias por el aviso. Hemos comprobado que el cálculo de «Ahora mismo» no tiene en cuenta los eventos que acaban después de medianoche: con un horario de 23:00 a 02:00 el evento nunca se considera en curso. Tu hipótesis es correcta. El defecto está localizado y el test que lo recoge ya falla en el CI. No podemos indicar una fecha concreta de corrección."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-013",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pide una funcionalidad que no existe: exportar la agenda del mes a Excel. Aunque el título dice «BUG», no hay fallo. Solo existe exportación a .ics (agenda/exportar.py, a_ics). Ninguna incidencia anterior trata lo mismo.",
+  "respuesta": "Hola, gracias por el aviso. Lo hemos entendido como una petición de funcionalidad nueva: exportar la agenda del mes a Excel. Hoy la API solo permite exportar eventos en formato iCalendar (.ics), así que no es un fallo. Lo registramos para que el equipo lo valore. Mientras tanto, si lo que necesitáis es un listado para el periódico, podéis preparar los datos desde la propia agenda. Nos pondremos en contacto si hace falta algún dato más."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-007",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre el plazo de actualización de los cambios del panel en la app y los tótems; no describe ningún defecto. No es duplicado de ninguna anterior.",
+  "respuesta": "Hola, gracias por la consulta. Entendemos que quieren saber cuánto tarda en reflejarse en la app y en los tótems un cambio hecho en el panel. Esta incidencia es una pregunta de uso, no un fallo, así que no hemos abierto ninguna corrección. Para darles el plazo exacto, necesitamos confirmarlo con el equipo técnico, que les responderá. Si nos indican si el cambio que quieren ver reflejado es de un evento concreto y en qué dispositivo (app o tótem), la respuesta podrá ser más precisa."
+}

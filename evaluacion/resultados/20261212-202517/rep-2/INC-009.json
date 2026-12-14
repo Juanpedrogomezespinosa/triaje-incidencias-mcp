@@ -1,0 +1,9 @@
+{
+  "id": "INC-009",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": "INC-003",
+  "motivo": "Mismo síntoma que INC-003: eventos que cruzan medianoche no aparecen en «Ahora mismo». En agenda/horarios.py, abierto() (l. 14-18) exige inicio <= hora < fin, imposible si fin < inicio, y filtra por la fecha de inicio.",
+  "respuesta": "Hola: gracias por avisar. Entendemos que los eventos que empiezan por la noche y terminan de madrugada (como las verbenas de las fiestas) no aparecen en el apartado «Ahora mismo» mientras están en curso, lo que hace pensar que se han suspendido. Es el mismo problema que ya se comunicó en otra incidencia anterior sobre este caso, así que lo tratamos junto con ella. Mientras tanto, la ficha del evento sigue mostrando el horario correcto. Gracias por la paciencia."
+}

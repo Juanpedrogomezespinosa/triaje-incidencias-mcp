@@ -1,0 +1,9 @@
+{
+  "id": "INC-019",
+  "tipo": "duplicado",
+  "severidad": "media",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": "INC-002",
+  "motivo": "Mismo síntoma que INC-002 (ev-103 con precio «Gratuito»). En agenda/precios.py, parse_precio solo acepta «gratis»; «gratuito» pasa a float() y lanza ValueError al montar la ficha en agenda/api.py (_ficha). Con «0» funciona, de ahí la alternativa.",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado la causa: el sistema solo entiende el precio «Gratis» escrito de esa forma y no «Gratuito», por lo que la ficha del taller de belenes no se puede montar. Es el mismo problema que ya se había comunicado sobre ese taller (INC-002) y queda recogido ahí. Mientras se corrige, poner 0 en el precio hace que la ficha funcione. Gracias por confirmarlo."
+}

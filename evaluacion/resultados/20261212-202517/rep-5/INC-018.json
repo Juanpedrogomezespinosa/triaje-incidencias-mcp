@@ -1,0 +1,9 @@
+{
+  "id": "INC-018",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "En a_ics() (líneas 10-23) el VEVENT no incluye la línea LOCATION, aunque el evento sí trae el campo lugar (api.py línea 23 lo serializa en el JSON). Falla secundaria: el lugar sigue visible en la ficha.",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado el problema: el fichero .ics que genera /eventos/{id}.ics no incluye la ubicación (LOCATION), aunque el JSON sí la trae. Lo tenemos registrado para corregirlo; el lugar seguirá viéndose en la ficha del evento mientras tanto. No podemos indicar fecha de solución."
+}

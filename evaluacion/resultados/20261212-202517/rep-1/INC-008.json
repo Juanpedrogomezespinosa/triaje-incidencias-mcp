@@ -1,0 +1,9 @@
+{
+  "id": "INC-008",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "En _marca (líneas 5-7) la hora local del evento se marca como UTC (sufijo Z) sin convertir desde la zona horaria del municipio, así que en invierno (CET, UTC+1) el calendario muestra una hora más. No hay manejo de zonas horarias en el código (sin Europe/Madrid ni zoneinfo).",
+  "respuesta": "Gracias por el aviso. Hemos localizado el problema: al generar el fichero para el calendario, las horas del evento se interpretan como UTC en lugar de hora local, por lo que el móvil muestra una hora de diferencia (en invierno, una hora más). Queda registrado para su corrección; el responsable del equipo lo revisará. Si puede, indíquenos la fecha exacta del concierto para contrastarlo."
+}

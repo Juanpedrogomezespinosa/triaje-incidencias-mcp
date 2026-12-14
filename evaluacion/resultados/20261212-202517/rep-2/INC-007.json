@@ -1,0 +1,9 @@
+{
+  "id": "INC-007",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre el tiempo de propagación de los cambios del panel a la app y los tótems; no describe ningún defecto. No es duplicado de ninguna incidencia anterior.",
+  "respuesta": "Hola, gracias por la pregunta. Este canal de triaje no tiene datos del plazo concreto con el que un cambio hecho en el panel llega a la app y a los tótems, así que no podemos confirmarle un tiempo exacto. Para saberlo, le proponemos que lo contraste con el equipo técnico del servicio indicando si el cambio se ve en la app y en los tótems, y en cuánto tiempo aproximado. Gracias."
+}

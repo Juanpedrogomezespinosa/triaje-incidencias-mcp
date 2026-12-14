@@ -1,0 +1,9 @@
+{
+  "id": "INC-020",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta de uso, sin defecto. En agenda/api.py (listar, líneas 29-30 y 36-37) por_pagina tiene valor por defecto 20 y no hay tope máximo en el código. Nota: pagina es base 0 (INC-006).",
+  "respuesta": "Hola. Revisando el código del servicio, el endpoint GET /eventos usa por_pagina con valor por defecto 20 y no aplica ningún máximo, así que no hay un tope fijado por la API. Si necesitas un límite concreto para tu integración, conviene consultarlo con el equipo antes de dar por hecho un valor. Además, la paginación empieza en pagina=0 (la primera página), como ya se comenta en otra incidencia. Lo revisaremos con el equipo para incluirlo en la documentación."
+}

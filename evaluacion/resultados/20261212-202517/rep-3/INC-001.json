@@ -1,0 +1,9 @@
+{
+  "id": "INC-001",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta de uso, sin defecto. El modelo de evento tiene un único campo fecha (agenda/api.py, _ficha); un evento de varios días se da de alta como eventos separados, uno por día.",
+  "respuesta": "Hola, gracias por la consulta. Ahora mismo cada evento de la agenda tiene una sola fecha, con hora de inicio y de fin, así que una exposición de varios días hay que darla de alta día a día. No hemos encontrado ninguna forma de indicar un rango de fechas en un único registro. Si lo necesitáis, podéis proponerlo como mejora. Un saludo."
+}

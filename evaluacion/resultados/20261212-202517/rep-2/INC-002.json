@@ -1,0 +1,9 @@
+{
+  "id": "INC-002",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": null,
+  "motivo": "parse_precio() solo trata «gratis» como 0; con «Gratuito» hace float(\"gratuito\") y lanza ValueError, que rompe GET /eventos/{id} (api.py, _ficha). Como el listado también usa _ficha, la página de Peñarrota que incluya ev-103 también fallaría. Es la original de INC-019.",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado la causa: el sistema solo reconoce como gratuito el precio escrito como «gratis», y con «Gratuito» la ficha del evento falla al cargar. Mientras se corrige, poner el precio como 0 funciona (según indicáis en otra incidencia). El equipo revisará el fallo; no podemos indicar aún una fecha concreta."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-020",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta de uso, sin defecto. En agenda/api.py (listar, líneas 29-37) por_pagina tiene valor por defecto 20 y no se valida ningún máximo; el límite no está documentado.",
+  "respuesta": "Hola, gracias por la pregunta. Ahora mismo el servicio no fija un máximo para por_pagina: si no lo indicas, devuelve 20 eventos por página. Como ese límite no está documentado, lo anotamos como hueco a completar en la documentación. Mientras tanto, te recomendamos comprobar el resultado con el tamaño de página que vayas a usar."
+}

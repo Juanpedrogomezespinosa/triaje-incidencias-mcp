@@ -1,0 +1,9 @@
+{
+  "id": "INC-003",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": null,
+  "motivo": "`abierto()` (líneas 14-18) compara inicio <= hora < fin sin contemplar eventos que cruzan medianoche (fin 02:00 < inicio 23:00): nunca están en curso y además exigen la misma fecha. El test test_verbena_nocturna falla en el CI (build-101, «no se despliega»), lo que bloquea el despliegue.",
+  "respuesta": "Hola, gracias por el aviso. Hemos confirmado que el fallo está en el cálculo de «en curso»: los eventos que terminan después de medianoche (como la verbena de 23:00 a 02:00) no se consideran activos, así que no aparecen en «Ahora mismo». Lo estamos corrigiendo en el código; mientras tanto, puede que la verbena no se vea en ese apartado aunque esté en marcha. No podemos dar una fecha concreta todavía. Gracias por indicarlo."
+}

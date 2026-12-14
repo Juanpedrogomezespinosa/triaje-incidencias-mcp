@@ -1,0 +1,9 @@
+{
+  "id": "INC-019",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": "INC-002",
+  "motivo": "Mismo síntoma que INC-002 (ficha de ev-103 con precio «Gratuito»). parse_precio solo acepta «gratis», no «gratuito»: float() lanza ValueError y la ficha/listado da error. Confirmado en agenda/precios.py y agenda/api.py (_ficha).",
+  "respuesta": "Gracias por el aviso. Hemos localizado la causa: el servidor no reconoce la palabra «Gratuito» como precio y falla al cargar la ficha del evento. Es el mismo problema que ya se comunicó en la incidencia INC-002 (taller de belenes), así que lo seguimos desde allí. Mientras tanto, poner 0 como precio funciona, como habéis comprobado. Os avisaremos cuando esté corregido."
+}

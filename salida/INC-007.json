@@ -1,0 +1,9 @@
+{
+  "id": "INC-007",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre el uso: cuánto tarda en verse en la app y los tótems un cambio hecho en el panel. No describe ningún fallo, así que no se localiza fichero. Ninguna incidencia anterior trata este tema.",
+  "respuesta": "Hola, gracias por la pregunta. Entendemos que quieren saber el tiempo que tarda un cambio hecho en el panel en reflejarse en la app y en los tótems. Lo confirmaremos con el equipo y les responderemos con el plazo concreto. Si observan un retraso mayor del esperado, indíquennos el evento y la hora del cambio para poder revisarlo."
+}

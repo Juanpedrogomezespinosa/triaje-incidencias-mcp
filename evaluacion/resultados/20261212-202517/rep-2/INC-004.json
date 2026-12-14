@@ -1,0 +1,9 @@
+{
+  "id": "INC-004",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden una funcionalidad nueva (devolver imágenes de eventos en WebP), que hoy no existe; no es un defecto. No hay incidencias anteriores sobre formatos de imagen. Sin fichero que localizar.",
+  "respuesta": "Hola, gracias por la propuesta. Hemos entendido que os gustaría que la API pudiera servir las imágenes de los eventos en formato WebP para acelerar la carga de la web de Villaclara. Lo hemos registrado como petición de mejora; no es un fallo del servicio actual. Os avisaremos si se planifica."
+}

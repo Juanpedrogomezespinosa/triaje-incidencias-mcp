@@ -1,0 +1,9 @@
+{
+  "id": "INC-014",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Las notificaciones push de favoritos no están en agenda-api: agenda/notificaciones.py no existe y no hay código de notificaciones, favoritos ni avisos (buscado en el repo). El defecto (doble envío al crear y al editar) estaría en otro servicio o app, así que fichero es null. Sin duplicados anteriores. Impacto: molestia a vecinos, no pérdida de datos; secundario.",
+  "respuesta": "Hola, gracias por el aviso. Hemos revisado el repositorio de agenda-api y el módulo que citas (agenda/notificaciones.py) no existe aquí, así que el envío de notificaciones push no se gestiona en este servicio. El caso se ha registrado como posible fallo fuera de agenda-api para que el equipo responsable de las notificaciones lo revise. Para ayudar a localizarlo, sería útil saber si el doble aviso ocurre siempre o solo al editar un evento, y desde qué aplicación o servicio se envían."
+}

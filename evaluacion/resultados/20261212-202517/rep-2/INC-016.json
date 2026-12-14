@@ -1,0 +1,9 @@
+{
+  "id": "INC-016",
+  "tipo": "falta_info",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "La incidencia llega sin descripción (solo el título «no va») y sin adjuntos; no se puede determinar el síntoma ni localizar la causa en el código.",
+  "respuesta": "Hola. Hemos recibido tu aviso, pero llegó sin descripción y sin ningún adjunto, así que no sabemos qué no funciona. ¿Podrías indicarnos qué pantalla o acción falla, qué esperabas que pasara y qué ocurrió en su lugar (con el mensaje de error, si aparece)? Con esos datos podremos revisarlo."
+}

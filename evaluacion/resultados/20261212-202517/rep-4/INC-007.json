@@ -1,0 +1,9 @@
+{
+  "id": "INC-007",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre el tiempo que tarda un cambio del panel en verse en la app y los tótems; no describe ningún defecto. La propagación depende de la app y los tótems, fuera de este repositorio, así que no se localiza fichero.",
+  "respuesta": "Hola, gracias por la pregunta. Según lo que describes, quieres saber cuánto tarda un cambio hecho en el panel en verse en la app y en los tótems. Esa información no está en la documentación de agenda-api que hemos revisado en este triaje, y la propagación depende también de la app y de los tótems, que no forman parte de este repositorio. Lo trasladamos al equipo para que te confirme el plazo. Si tienes un caso concreto en el que el cambio tarde más de lo esperado, indícanos el evento y la hora aproximada del cambio."
+}

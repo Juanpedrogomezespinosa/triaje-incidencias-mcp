@@ -1,0 +1,9 @@
+{
+  "id": "INC-003",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": null,
+  "motivo": "En abierto() (líneas 16-18), un evento que acaba después de medianoche (fin < inicio) nunca cumple inicio <= hora < fin, así que nunca aparece como en curso. Lo confirma test_verbena_nocturna, que falla en el log build-101.",
+  "respuesta": "Hola, tiene razón: es un fallo al tratar los eventos que terminan al día siguiente. La verbena de 23:00 a 02:00 no se considera en curso ni a las 23:30. Lo hemos localizado en la lógica de horarios y está pendiente de corrección. Gracias por el aviso."
+}

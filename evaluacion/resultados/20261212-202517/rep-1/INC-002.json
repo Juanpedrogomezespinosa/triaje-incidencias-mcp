@@ -1,0 +1,9 @@
+{
+  "id": "INC-002",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": null,
+  "motivo": "parse_precio solo reconoce «gratis» (y números); con «Gratuito» cae en float(\"gratuito\") y lanza ValueError, que rompe GET /eventos/{id} vía _ficha en api.py. Los demás eventos cargan bien.",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado la causa: el precio «Gratuito» no se interpreta como gratis y la ficha del evento falla al cargarse. Queda registrado como fallo para revisión del equipo. Mientras tanto, según indicáis, poner el precio a 0 permite abrir la ficha. Os avisaremos cuando se corrija."
+}

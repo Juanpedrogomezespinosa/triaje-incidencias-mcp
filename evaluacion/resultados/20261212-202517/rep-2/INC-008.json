@@ -1,0 +1,9 @@
+{
+  "id": "INC-008",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "En _marca() (línea 7) la hora local del evento se marca como UTC (sufijo Z) sin conversión de zona. Un evento de 20:00 a 21:30 en España (UTC+1 en invierno) sale como 21:00-22:30 en el calendario. No hay configuración de zona horaria en el código. No es duplicado: ninguna incidencia anterior trata la hora del .ics.",
+  "respuesta": "Gracias por avisar. Hemos localizado la causa: la descarga de la ficha al calendario (.ics) indica las horas en UTC sin convertir desde la hora local, por lo que el móvil las muestra desplazadas una hora. Lo pasamos a la revisión del equipo técnico. Mientras tanto, la ficha de la app y la web siguen mostrando la hora correcta. Si queréis, indicadnos un evento concreto y su fecha para comprobarlo."
+}

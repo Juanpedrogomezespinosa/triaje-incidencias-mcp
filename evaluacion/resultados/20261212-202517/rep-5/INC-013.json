@@ -1,0 +1,9 @@
+{
+  "id": "INC-013",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden una función nueva (exportar la agenda a Excel). La API solo tiene exportación a iCalendar (agenda/exportar.py, a_ics), no hay exportación a Excel. Aunque lo titulen BUG, no es un fallo. No hay incidencia anterior igual.",
+  "respuesta": "Hola, gracias por el aviso. Lo que describes es una funcionalidad que hoy no existe: la agenda no se puede exportar a Excel desde la API, así que no es un fallo de funcionamiento. Lo registramos como petición de mejora para que la valore el equipo. Mientras tanto, la agenda sí puede descargarse en formato de calendario (.ics) desde cada evento. Si nos indicas qué columnas necesitáis en la hoja (fecha, hora, título, lugar…), nos ayudará a valorar la petición."
+}

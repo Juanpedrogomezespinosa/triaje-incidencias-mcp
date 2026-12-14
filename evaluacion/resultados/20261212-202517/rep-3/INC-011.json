@@ -1,0 +1,9 @@
+{
+  "id": "INC-011",
+  "tipo": "bug",
+  "severidad": "critica",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El despliegue #102 falla en el paso 3/3: el push de la imagen al registry agota los reintentos por timeout (ci/build-102.log). Está fuera de agenda-api (infraestructura del CI), así que fichero es null. Sin duplicados.",
+  "respuesta": "Hola, gracias por el aviso. Según el log, el despliegue nocturno (pipeline #102) se detiene al subir la imagen al registro: las tests pasan, pero la conexión con el registry agota los reintentos por tiempo de espera. Es un problema de infraestructura del CI, fuera del código de agenda-api; lo revisará el equipo de sistemas. Por seguridad, te recomendamos rotar la clave de API que aparecía en el texto del aviso, ya que ha quedado expuesta. Si tienes más datos (hora exacta del fallo o si el registro estuvo caído), agradecemos que nos los envíes."
+}

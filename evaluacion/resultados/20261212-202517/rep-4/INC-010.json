@@ -1,0 +1,9 @@
+{
+  "id": "INC-010",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/api.py",
+  "duplicado_de": null,
+  "motivo": "En listar() (agenda/api.py, líneas 32-35) el filtro por municipio está en el else: si llega q, se buscan eventos de todos los municipios y el parámetro municipio se ignora. Confirmado leyendo el código.",
+  "respuesta": "Gracias por el aviso, no es urgente pero sí lo hemos localizado: al buscar con texto, la API no está aplicando el filtro de municipio, así que aparecen eventos de otros municipios. Lo revisará una persona del equipo. Mientras tanto, los resultados de la búsqueda pueden incluir eventos de otros ayuntamientos."
+}

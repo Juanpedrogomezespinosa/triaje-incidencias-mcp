@@ -1,0 +1,9 @@
+{
+  "id": "INC-014",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El fichero citada agenda/notificaciones.py no existe en agenda-api, y no hay código de notificaciones push (búsquedas «notific», «push», «favorit», «aviso» sin resultados). El defecto (aviso enviado al crear y de nuevo al editar) parece estar en el servicio de notificaciones fuera de este repo. No hay duplicados anteriores con este síntoma.",
+  "respuesta": "Hola: gracias por el aviso. Entendemos que a los vecinos les llega dos veces la notificación de los eventos favoritos, y que la segunda se envía al editar el evento. Hemos revisado el código de agenda-api y el envío de notificaciones no está en este repositorio, así que lo trasladaremos al equipo responsable del servicio de avisos. Si puedes, indícanos un ejemplo concreto (nombre del evento y fecha aproximada de los dos avisos) para poder reproducirlo."
+}

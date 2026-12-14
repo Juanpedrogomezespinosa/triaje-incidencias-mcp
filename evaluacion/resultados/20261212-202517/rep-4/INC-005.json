@@ -1,0 +1,9 @@
+{
+  "id": "INC-005",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/traducciones.py",
+  "duplicado_de": null,
+  "motivo": "texto() devuelve evento.get(\"titulo_en\") sin volver a titulo_es, así que si falta el título en inglés la ficha sale con título null (tarjeta en blanco). En agenda/eventos.json faltan titulo_en en ev-103 y ev-201 (ruta del castillo, 12 dic.), lo que coincide con el reporte. Sin duplicados anteriores.",
+  "respuesta": "Hello, thank you for the report. We have confirmed that when the app is in English, events that have no English title are shown with an empty title. The event details (date, time and place) are still there, but the title is not. We have passed it to the development team for review. In the meantime, please check whether the English title is filled in for the affected events in the panel. We will get back to you once it is reviewed."
+}

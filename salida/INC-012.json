@@ -1,0 +1,9 @@
+{
+  "id": "INC-012",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Petición de una función que hoy no existe: filtrar las actividades pensadas para mayores en la app. No es un fallo del servicio. Sin duplicados anteriores. Datos personales retirados y no reproducidos.",
+  "respuesta": "Hola, gracias por avisarnos. Hemos entendido que una vecina usuaria del centro de día pide poder filtrar en la app las actividades pensadas para mayores, porque le resulta difícil encontrarlas. Lo hemos registrado como petición de mejora; no es un fallo del servicio. La decisión sobre si se incorpora la revisará el equipo. Si necesitáis algo más, indicadlo en esta misma incidencia."
+}

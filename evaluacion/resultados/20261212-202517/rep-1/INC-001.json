@@ -1,0 +1,9 @@
+{
+  "id": "INC-001",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta de uso: si un evento de varios días (exposición del 1 al 15 de diciembre) se da de alta una sola vez con fecha de inicio y fin o día a día. No describe ningún defecto; no se ha localizado código que lo defina.",
+  "respuesta": "Hola, hemos recibido tu consulta sobre cómo dar de alta una exposición que dura varios días (del 1 al 15 de diciembre). Entendemos que la pregunta es si hace falta crear un registro por cada día o si basta con uno con fecha de inicio y fin. Para responderte con seguridad necesitamos confirmar cómo lo admite el panel actual; el equipo te contestará con la indicación exacta. Gracias."
+}

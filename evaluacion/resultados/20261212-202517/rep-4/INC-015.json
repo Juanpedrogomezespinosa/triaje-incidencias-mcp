@@ -1,0 +1,9 @@
+{
+  "id": "INC-015",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El título llega completo desde la API (agenda/api.py, _ficha → texto(e, \"titulo\"); ev-301 tiene «Cata de aceite nuevo» sin truncar). El corte se produce en la visualización del tótem, fuera de agenda-api. No hay duplicados. El tono urgente no cambia la severidad.",
+  "respuesta": "Hola. Gracias por avisar. Hemos revisado la API de la agenda y devuelve el título «Cata de aceite nuevo» completo, así que el corte parece producirse en el tótem de la oficina de turismo (su software o su diseño de pantalla), que no forma parte de este servicio. Para poder trasladárselo al proveedor del tótem, nos ayudaría saber el modelo o la aplicación que usa y si el corte ocurre en todos los eventos largos o solo en este. Mientras tanto, la ficha del evento en la app y la web muestran el título completo. No podemos indicar plazos de corrección."
+}

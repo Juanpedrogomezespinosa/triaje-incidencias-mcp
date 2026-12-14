@@ -1,0 +1,9 @@
+{
+  "id": "INC-009",
+  "tipo": "duplicado",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": "INC-003",
+  "motivo": "Mismo fallo que INC-003: abierto() en agenda/horarios.py (l. 14-18) no contempla eventos que cruzan medianoche; si fin < inicio nunca se cumple inicio <= hora < fin, y tras medianoche la comprobación de fecha excluye el evento. Afecta a «Ahora mismo».",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado la causa: los eventos que empiezan de noche y terminan después de medianoche no se consideran «en curso» en el apartado «Ahora mismo». Ya está registrado en una incidencia anterior sobre el mismo problema (la de la verbena de Santa Lucía), así que lo tratamos junto con ella. Mientras tanto, el evento sigue visible en el listado normal de la agenda con su horario correcto. Le avisaremos cuando se corrija."
+}

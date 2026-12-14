@@ -1,0 +1,9 @@
+{
+  "id": "INC-015",
+  "tipo": "bug",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "El tótem de Villaclara corta el título «Cata de aceite nuevo». agenda/api.py (_ficha) devuelve el título completo sin truncar, así que el recorte está en el software del tótem, fuera de este repositorio. Impacto cosmético; no hay duplicados anteriores.",
+  "respuesta": "Hola, gracias por avisar. Hemos revisado la API de agenda y devuelve el título completo («Cata de aceite nuevo»), así que el recorte parece producirse en el software del tótem, que no es parte de este servicio. Lo trasladaremos al equipo responsable de los tótems de Villaclara para que revise cómo se muestran los títulos largos. Si nos confirma el modelo del tótem o la versión que tiene instalada, nos ayudará a localizarlo."
+}

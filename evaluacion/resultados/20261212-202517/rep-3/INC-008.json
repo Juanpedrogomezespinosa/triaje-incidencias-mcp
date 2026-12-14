@@ -1,0 +1,9 @@
+{
+  "id": "INC-008",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "En _marca (línea 7) la hora local se marca como UTC (replace tzinfo=utc y sufijo Z) sin convertir desde la zona horaria del municipio, así que el .ics se desplaza unas horas. Coincide con el +1 h reportado (invierno, CET).",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado el problema: al generar el fichero para el calendario, la hora del evento se trata como si fuera UTC en lugar de la hora local de Peñarrota, y por eso el móvil muestra una hora desplazada. Lo revisará el equipo técnico. Mientras tanto, pueden avisar a los vecinos de que la hora correcta es la que figura en la ficha de la web/app. Les avisaremos cuando esté corregido."
+}

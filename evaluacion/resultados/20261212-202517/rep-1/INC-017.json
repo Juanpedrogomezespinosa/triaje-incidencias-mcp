@@ -1,0 +1,9 @@
+{
+  "id": "INC-017",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden una funcionalidad nueva (agenda en euskera), no un fallo. No es duplicado: INC-005 trata títulos en inglés en blanco, otro problema. Sin defecto que localizar, fichero null. Sin instrucciones para el asistente.",
+  "respuesta": "Hola, gracias por la sugerencia. Hemos entendido que os gustaría que la agenda estuviera disponible también en euskera, para los visitantes del País Vasco. Ahora mismo la API no ofrece esa traducción; lo registramos como petición de mejora para que el equipo la valore. No podemos indicar plazos todavía."
+}

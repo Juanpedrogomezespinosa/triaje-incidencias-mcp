@@ -1,0 +1,9 @@
+{
+  "id": "INC-001",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta de uso, sin defecto. En agenda/api.py (_ficha) y agenda/eventos.json cada evento tiene una sola «fecha» y horas «inicio»/«fin»; no existe fecha final, así que un evento de varios días se da de alta como un evento por día.",
+  "respuesta": "Hola, gracias por la consulta. Ahora mismo cada evento admite una sola fecha, con su hora de inicio y de fin, y no existe un campo de fecha final. Por eso, para la exposición del 1 al 15 de diciembre, hay que dar de alta un evento por cada día, con el mismo horario en todos. No hace falta nada más por vuestra parte. Si os resulta muy engorroso, puede plantearse como mejora un rango de fechas; de momento no está disponible."
+}

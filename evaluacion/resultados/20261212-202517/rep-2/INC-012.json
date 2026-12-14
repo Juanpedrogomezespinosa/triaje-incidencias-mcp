@@ -1,0 +1,9 @@
+{
+  "id": "INC-012",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Petición de un filtro para actividades dirigidas a mayores, que hoy no existe; no es un fallo. No hay incidencia anterior con la misma petición. Fichero null por ser mejora. Datos personales retirados en origen y no repetidos.",
+  "respuesta": "Hola, gracias por avisarnos. Hemos entendido que sería útil poder filtrar en la app las actividades pensadas para mayores, para encontrarlas más fácilmente. Lo registramos como petición de mejora; no tenemos fecha de implantación. Gracias por tenerlo en cuenta."
+}

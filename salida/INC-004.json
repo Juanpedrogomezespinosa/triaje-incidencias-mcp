@@ -1,0 +1,9 @@
+{
+  "id": "INC-004",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden un formato nuevo (WebP) para las imágenes de los eventos, que hoy no existe. No es un defecto. No hay incidencias anteriores sobre lo mismo.",
+  "respuesta": "Hola, gracias por la propuesta. Hemos entendido que quereis que la API pueda devolver las imágenes de los eventos en formato WebP para que la web cargue más rápido. Ahora mismo la API no ofrece ese formato, así que se trataría de una mejora nueva que se valorará con el equipo. No hace falta ningún dato adicional por ahora."
+}

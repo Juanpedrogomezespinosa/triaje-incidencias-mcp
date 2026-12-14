@@ -1,0 +1,9 @@
+{
+  "id": "INC-002",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": null,
+  "motivo": "parse_precio solo reconoce «gratis» (línea 11); con «Gratuito» cae en float(), que lanza ValueError y la ficha ev-103 falla en agenda/api.py (_ficha, línea 24). Hay alternativa: poner 0 en el precio, como en ev-104. No es duplicado: es la primera incidencia sobre este fallo.",
+  "respuesta": "Hola, gracias por el aviso. Hemos localizado la causa: el sistema solo entiende el precio «Gratis» escrito así, y «Gratuito» no se interpreta, por lo que la ficha del taller de belenes (ev-103) no puede cargarse. Mientras se corrige, puedes poner el precio como 0, que sí funciona. Lo trasladamos al equipo de desarrollo para su revisión."
+}

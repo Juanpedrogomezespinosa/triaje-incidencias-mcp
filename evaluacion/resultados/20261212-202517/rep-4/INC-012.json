@@ -1,0 +1,9 @@
+{
+  "id": "INC-012",
+  "tipo": "mejora",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Piden filtrar actividades para mayores; hoy GET /eventos (agenda/api.py) solo filtra por municipio, q y paginación, sin categoría ni público. No hay defecto ni duplicado anterior.",
+  "respuesta": "Hola, gracias por avisar. Entendemos que la petición es poder filtrar en la app las actividades pensadas para mayores, para encontrarlas más fácilmente. Hoy la agenda no tiene ese filtro, así que lo registramos como propuesta de mejora para su estudio. Los datos personales de la vecina que aparecen en el aviso se han retirado y no hace falta enviarlos de nuevo."
+}

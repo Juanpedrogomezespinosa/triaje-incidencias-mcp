@@ -1,0 +1,9 @@
+{
+  "id": "INC-003",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/horarios.py",
+  "duplicado_de": null,
+  "motivo": "abierto() (líneas 16-18) compara inicio <= hora < fin; con fin menor que inicio (23:00-02:00) nunca es cierto, y la tramo de madrugada del día siguiente no se contempla. El test test_verbena_nocturna falla en el log build-101.",
+  "respuesta": "Gracias por el aviso. Hemos confirmado que el apartado «Ahora mismo» no muestra los eventos que terminan después de medianoche (como la verbena de 23:00 a 02:00): el cálculo de horario no contempla el cruce de día. Queda registrado como fallo para corregirlo. No hace falta cambiar nada en el panel mientras tanto. Le avisaremos cuando esté resuelto."
+}

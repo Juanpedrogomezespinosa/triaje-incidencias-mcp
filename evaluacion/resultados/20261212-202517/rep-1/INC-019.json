@@ -1,0 +1,9 @@
+{
+  "id": "INC-019",
+  "tipo": "duplicado",
+  "severidad": "media",
+  "fichero": "agenda/precios.py",
+  "duplicado_de": "INC-002",
+  "motivo": "Mismo fallo que INC-002: parse_precio() (agenda/precios.py, l.11) solo reconoce «gratis»; con «Gratuito» el float() de la l.13 lanza excepción y la ficha ev-103 no carga. Poner 0 es la alternativa.",
+  "respuesta": "Hola, gracias por el aviso. Hemos identificado la causa: el campo precio solo admite ciertas formas de escribir «gratis» y «Gratuito» no se interpreta bien, por lo que la ficha no carga. Es el mismo problema que la incidencia INC-002, así que lo tratamos junto a ella. Mientras tanto, poner 0 en el precio hace que la ficha funcione. Te avisaremos cuando esté corregido."
+}

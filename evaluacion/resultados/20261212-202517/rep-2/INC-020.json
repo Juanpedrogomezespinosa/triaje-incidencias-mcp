@@ -1,0 +1,9 @@
+{
+  "id": "INC-020",
+  "tipo": "duda",
+  "severidad": "baja",
+  "fichero": null,
+  "duplicado_de": null,
+  "motivo": "Pregunta sobre uso, sin defecto. En agenda/api.py (listar, línea 30) por_pagina tiene valor por defecto 20 y no hay tope máximo validado en el código; el límite real de la API no está documentado.",
+  "respuesta": "Hola. El parámetro por_pagina tiene 20 como valor por defecto y, en el código de la API, no hay un máximo fijado: no se valida ni se recorta el valor que se envía. Lo que no hemos podido confirmar es si existe algún límite en la infraestructura desplegada, así que no lo damos por garantizado. Si necesitas un tope concreto para tu integración, indícanos qué volumen pides y lo revisamos con la persona responsable de la documentación."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-018",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "a_ics() (agenda/exportar.py, líneas 10-22) no genera la línea LOCATION del VEVENT, aunque el evento tiene el campo lugar. Confirmado en el código; el JSON sí lo incluye. Sin duplicados anteriores.",
+  "respuesta": "Hola, gracias por el aviso. Hemos confirmado que el fichero .ics de /eventos/{id}.ics no incluye la ubicación del evento (el campo lugar sí aparece en el JSON). Queda registrado como fallo para corregirlo en la exportación al calendario. Mientras tanto, el lugar se puede consultar en la ficha del evento o en el JSON. Te avisaremos cuando esté resuelto."
+}

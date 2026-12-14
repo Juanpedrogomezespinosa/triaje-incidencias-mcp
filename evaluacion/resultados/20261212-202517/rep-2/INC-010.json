@@ -1,0 +1,9 @@
+{
+  "id": "INC-010",
+  "tipo": "bug",
+  "severidad": "alta",
+  "fichero": "agenda/api.py",
+  "duplicado_de": null,
+  "motivo": "En listar() (agenda/api.py, líneas 32-35) el filtro por municipio está en el else del if q: con búsqueda por texto (q) no se filtra por municipio, así que salen eventos de otros municipios. Confirmado en el código; no hay duplicados entre las anteriores.",
+  "respuesta": "Hola, gracias por avisar. Hemos localizado la causa: al buscar por texto en la agenda, el resultado no se filtra por municipio, por lo que aparecen también eventos de otros municipios (como Sotoalbo). Queda registrado para su corrección; sin búsqueda el listado sí sale bien. Mientras tanto, revisen los resultados de búsqueda comprobando el municipio de cada evento. Les avisaremos cuando esté resuelto."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "INC-018",
+  "tipo": "bug",
+  "severidad": "media",
+  "fichero": "agenda/exportar.py",
+  "duplicado_de": null,
+  "motivo": "La función a_ics() no escribe la propiedad LOCATION en el VEVENT (líneas 11-22), aunque el JSON sí trae «lugar» (api.py línea 23). Severidad media: el dato existe en la API y hay alternativa. No duplica a INC-008 (hora del calendario), que es otro defecto de la misma función.",
+  "respuesta": "Hola, gracias por el aviso. Hemos confirmado que el fichero .ics de /eventos/{id}.ics no incluye la ubicación del evento: el campo «lugar» sí aparece en el JSON, pero no se copia al calendario. Lo revisará el equipo de la API. Mientras tanto, la ubicación puede consultarse en la ficha del evento o en el JSON. Le avisaremos cuando esté corregido."
+}

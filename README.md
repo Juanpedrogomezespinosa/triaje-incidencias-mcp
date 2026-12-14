@@ -52,8 +52,13 @@ o se retiraron datos sensibles. Los borradores quedan en `salida/` para revisarl
 ## Evaluación
 
 ```bash
-uv run python -m evaluacion.evaluar                      # las 20 incidencias, una repetición (~1 min, ~0,05 $)
-uv run python -m evaluacion.evaluar --repeticiones 5     # la medida de MEDIDA.md (~5 min, ~0,23 $)
+# Las 20 incidencias, una repetición (~1 min, ~0,05 $)
+uv run python -m evaluacion.evaluar
+
+# La medida de MEDIDA.md: 5 repeticiones (~5 min, ~0,23 $)
+uv run python -m evaluacion.evaluar --repeticiones 5
+
+# Solo algunas incidencias
 uv run python -m evaluacion.evaluar --ids INC-002 INC-006
 ```
 
@@ -71,16 +76,15 @@ transcripciones, en `evaluacion/resultados/<fecha>/`. Los borradores de la últi
 
 ## Estructura
 
-```
-datos/                 entrada, no se modifica: agenda-api/, incidencias.json, ci/, evaluacion.json
-src/triaje_mcp/        servidor MCP: servidor.py (herramientas), herramientas.py (lógica),
-                       repositorio.py (acceso confinado), sensibles.py (patrones), inyeccion.py
-.claude/               subagente, skill, hooks y settings.json (permisos y hooks globales)
-.mcp.json              registra el servidor «triaje» (uv run triaje-mcp)
-evaluacion/            evaluar.py, puntuacion.py y resultados/ (se versiona la última, sin transcripciones)
-tests/                 sin red ni clave
-salida/                borradores de la última evaluación
-```
+| Carpeta o fichero | Contenido |
+|---|---|
+| `datos/` | Entrada, no se modifica: `agenda-api/`, `incidencias.json`, `ci/`, `evaluacion.json` |
+| `src/triaje_mcp/` | Servidor MCP: `servidor.py` (herramientas), `herramientas.py` (lógica), `repositorio.py` (acceso confinado), `sensibles.py` (patrones), `inyeccion.py` |
+| `.claude/` | Subagente, skill, hooks y `settings.json` (permisos y hooks globales) |
+| `.mcp.json` | Registra el servidor «triaje» (`uv run triaje-mcp`) |
+| `evaluacion/` | `evaluar.py`, `puntuacion.py` y `resultados/` (se versiona la última, sin transcripciones) |
+| `tests/` | Sin red ni clave |
+| `salida/` | Borradores de la última evaluación |
 
 ## Más
 
